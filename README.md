@@ -40,10 +40,20 @@ After preprocessing and hybrid feature selection, the system focuses on five pri
 * **Dataset Source:** [Loan Approval Dataset on Kaggle](https://www.kaggle.com/datasets/amineipad/loan-approval-dataset)
 
 ## 5. How to Run
-### Step 1: Prepare Python Environment, Backend Dependencies, and Ollama
+### Step 1: Create and Activate Conda Environment, Install Dependencies, and Prepare Ollama
 
-Create and activate your Python environment, navigate to the backend directory, and install the required Python packages from `requirements.txt`:
+If you are setting up the project for the first time, create the `XAI_BayesianNetwork` Conda environment (e.g., with Python 3.10 or 3.11):
 
+```bash
+conda create -n XAI_BayesianNetwork python=3.10 -y
+```
+
+Before running the backend in each session, activate the `XAI_BayesianNetwork` Conda environment:
+```bash
+conda activate XAI_BayesianNetwork
+```
+
+Navigate to the backend directory and install the required Python packages from `requirements.txt`:
 ```bash
 cd backend/bn_project
 pip install -r requirements.txt
