@@ -16,36 +16,20 @@ The architecture decouples probabilistic inference from natural language explana
 * **Frontend Dependencies:** `Node.js` and `npm` for the `React` / `TypeScript` user interface.
 
 ## 3. Architecture & Flow Diagram
+
 ```mermaid
 flowchart LR
-    U["Loan Officer / User"] --> UI["Frontend UI (React / TypeScript)"]
-    UI -->|"Evaluation & Chat Requests + Accept-Language"| API["FastAPI Backend"]
-    API --> PREP["Input Validation, Discretization & Intermediate Pillars"]
-    PREP --> BN["Hierarchical Bayesian Network (pgmpy - Variable Elimination)"]
-    BN -->|"Decision, Probability & Factors"| API
-    API -->|"Deterministic Summary / Contextual Prompt"| LLM["Local LLM (Ollama - llama3.2)"]
-    LLM -->|"Response Cleaning & Complete-Sentence Truncation"| API
-    API -->|"Display Decision, Explanation & Chat Reply"| UI
-```
+    U[Loan Officer] --> UI[React UI]
+    UI -->|1. Loan Data| API[FastAPI Backend]
+    API --> BN[Hierarchical Bayesian Network]
+    BN -->|Decision, Probability & Factors| API
+    API -->|2. Initial Evaluation & Context| UI
+    UI -->|3. Follow-up Question| API
+    API -->|Evaluation Values + Question| PROMPT[Contextual Prompt Builder]
+    PROMPT --> LLM[Ollama llama3.2]
+    LLM -->|Conversational Explanation| API
+    API -->|4. Chat Reply| UI
 
-```
-[User / Loan Officer]
-        |
-        v
-[React / TypeScript UI] --(Request + Accept-Language)--> [FastAPI Backend]
-                                                                |
-                         +--------------------------------------+--------------------------------------+
-                         |                                                                             |
-                         v                                                                             v
-         [Preprocessing & Intermediate Pillars]                                      [Prompt / Summary Builder]
-                         |                                                                             |
-                         v                                                                             |
-         [Hierarchical Bayesian Network (pgmpy)]                                                       |
-                         |                                                                             |
-                         +--(Decision, Prob & Factors)--> [FastAPI Backend] <--(Cleaned Reply)-- [Local LLM (llama3.2)]
-                                                                |
-                                                                v
-                                                    [React / TypeScript UI]
 ```
 
 ## 4. Dataset & Source
